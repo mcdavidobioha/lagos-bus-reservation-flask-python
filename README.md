@@ -39,4 +39,6 @@ This is a high-level overview of the code, not a screenshot or a claim that live
 
 ## Local development status
 
-A clean local setup is not yet verified. Before starting the app, move database and session configuration to environment variables and remove schema-changing work from startup. Use a disposable local MySQL database with synthetic data. The historical dependency export also needs cleanup before it can serve as a reproducible install guide.
+A clean local setup is not yet verified. If you revisit the prototype, set `DATABASE_URL` to a disposable local MySQL database and set `FLASK_SECRET_KEY` to a fresh value generated with `python3 -c 'import secrets; print(secrets.token_hex(32))'`. See [`.env.example`](.env.example) for the variable names. Do not commit your actual values.
+
+The app no longer creates or drops tables on startup. Review the SQL dump before using it and use only synthetic data for local testing. The historical dependency export still needs cleanup before it can serve as a reproducible install guide.

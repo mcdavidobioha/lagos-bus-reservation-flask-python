@@ -1,12 +1,20 @@
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 import logging
+import os
+
+
+def required_env(name):
+    value = os.environ.get(name)
+    if not value or not value.strip():
+        raise RuntimeError(f'Set {name} before starting the app.')
+    return value
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://dbmasteruser:MYt^P(k=Gs<{&Ig4}+5(HeJN(2>(klH3@ls-f6568add3f7132d1601e1be774ab40d43c9f7b41.cyajtkjuuapd.eu-west-2.rds.amazonaws.com/lbrsdb'
+app.config['SQLALCHEMY_DATABASE_URI'] = required_env('DATABASE_URL')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = True
 app.config['SQLALCHEMY_ECHO'] = True
-app.secret_key = '7e908ae6-8bb1-445f-9cb9-f003fda72397'
+app.secret_key = required_env('FLASK_SECRET_KEY')
 
 logging.basicConfig()
 logger = logging.getLogger('sqlalchemy.engine')
@@ -54,18 +62,5 @@ def page_not_found(e):
 
 app.add_url_rule("/", endpoint="index")
 
-engine = db.create_engine(app.config['SQLALCHEMY_DATABASE_URI'])
-inspector = db.inspect(engine)
-if not inspector.has_table("users") :
-    with app.app_context():
-        db.drop_all()
-        db.create_all()
-        app.logger.info('Initialized the database!')
-
-
-else:
- app.logger.info('Database already contains the users table.')
-
-
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()

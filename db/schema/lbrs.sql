@@ -248,9 +248,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `fullname`, `password`, `email`, `role`, `status`, `created`) VALUES
-('32a102f4-389a-4dc6-ba40-f42af33d9cr6', 'Driver One', 'pbkdf2:sha256:600000$371n3qkoRzMSrOi0$1096b564153cfdca4db8f5273856e2b359e12ebda69c895883b4061aeb20af79', 'driver1@gmail.com', 'driver', 1, '2023-08-04 22:05:19'),
-('48a102f4-389a-4dc6-ba40-f42af33d9cc8', 'Mcdavid Obioha', 'pbkdf2:sha256:600000$371n3qkoRzMSrOi0$1096b564153cfdca4db8f5273856e2b359e12ebda69c895883b4061aeb20af79', 'mcdave92@gmail.com', 'user', 1, '2023-08-04 22:05:19'),
-('48a102f4-389a-4dc6-ba40-f42af33d9cr4', 'Super Admin', 'pbkdf2:sha256:600000$371n3qkoRzMSrOi0$1096b564153cfdca4db8f5273856e2b359e12ebda69c895883b4061aeb20af79', 'admin@gmail.com', 'admin', 1, '2023-08-04 22:05:19');
+('32a102f4-389a-4dc6-ba40-f42af33d9cr6', 'Driver One', '!', 'driver1@gmail.com', 'driver', 1, '2023-08-04 22:05:19'),
+('48a102f4-389a-4dc6-ba40-f42af33d9cc8', 'Mcdavid Obioha', '!', 'mcdave92@gmail.com', 'user', 1, '2023-08-04 22:05:19'),
+('48a102f4-389a-4dc6-ba40-f42af33d9cr4', 'Super Admin', '!', 'admin@gmail.com', 'admin', 1, '2023-08-04 22:05:19');
 
 --
 -- Indexes for dumped tables
