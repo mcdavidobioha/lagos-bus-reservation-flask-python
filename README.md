@@ -1,0 +1,42 @@
+# Lagos Bus Reservation System
+
+A Flask and MySQL prototype for searching Lagos bus trips, making reservations, and managing routes and tickets from a staff dashboard.
+
+> **Project status:** Legacy prototype, not a live booking service. The former hosted demo is unavailable. Do not run this checkout against a shared or production database.
+
+## What the prototype covers
+
+| Role | Workflow |
+| --- | --- |
+| Passenger | Search by origin and destination, select a trip, go through checkout, and view reservations in the account dashboard. |
+| Administrator | Maintain routes, buses, stops and tickets; review reservations and transactions. |
+| Driver | Sign in through a separate driver entry point and view the assigned bus and trip screens. |
+
+## Booking flow
+
+```mermaid
+flowchart LR
+    Search[Search by origin and destination] --> Results[Review matching trips]
+    Results --> Selection[Select a ticket]
+    Selection --> Checkout[Checkout]
+    Checkout --> Reservation[Reservation record]
+    Reservation --> Account[Passenger dashboard]
+    Reservation --> Staff[Staff reservation tools]
+```
+
+This is a high-level overview of the code, not a screenshot or a claim that live payments are supported. The repository includes more detailed [search](flowchart/search.png), [reservation](flowchart/reservation.png), and [admin](flowchart/control.png) diagrams.
+
+## Code map
+
+| Path | Purpose |
+| --- | --- |
+| [`app/__init__.py`](app/__init__.py) | Flask application and route registration |
+| [`app/routes/`](app/routes/) | Search, reservations, passenger accounts, and staff controls |
+| [`app/templates/`](app/templates/) | Jinja pages for public, passenger, and staff views |
+| [`app/models/`](app/models/) | Flask-SQLAlchemy models |
+| [`db/schema/lbrs.sql`](db/schema/lbrs.sql) | MySQL schema reference |
+| [`db/model/lbrsmodel.mwb`](db/model/lbrsmodel.mwb) | MySQL Workbench model |
+
+## Local development status
+
+A clean local setup is not yet verified. Before starting the app, move database and session configuration to environment variables and remove schema-changing work from startup. Use a disposable local MySQL database with synthetic data. The historical dependency export also needs cleanup before it can serve as a reproducible install guide.
