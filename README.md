@@ -14,6 +14,8 @@ A Flask and MySQL prototype for searching Lagos bus trips, making reservations, 
 
 ## Booking flow
 
+![Original flowchart for creating a reservation](flowchart/reservation.png)
+
 ```mermaid
 flowchart LR
     Search[Search by origin and destination] --> Results[Review matching trips]
